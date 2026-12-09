@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 支出先
-description: |-
-  予算事業の支出先と契約です。1 行が 1 事業の 1 支出先の 1 契約です。金額の単位は円です。
+title:
+  ja: 支出先
+  en: Payees
+description:
+  ja: |-
+    予算事業の支出先と契約です。1 行が 1 事業の 1 支出先の 1 契約です。金額の単位は円です。
 
-  - 支出先はシートの支出先ブロック（A、B、…）ごとにまとめられています。ブロックと支出先の値（block_*・supplier_*）は、同じブロック・支出先の契約の行に同じ値が入ります。事業や支出先の支出額を合計するときは amount を足してください
-  - legal_entity_number は国税庁の法人番号です。シートに書かれた値のままで、法人番号の無い支出先（個人、「その他」にまとめた支出先など）は NULL です。共同企業体などに 9999999999999 のような法人番号でない値が入ることがあります
-  - winning_bid_rate（落札率）と bidder_count（入札者数）はシートの値のままです。入力の誤りと思われる値（落札率が 100 を大きく超えるなど）も直していません
-  - 契約の行の無い支出先ブロックは含みません
+    - 支出先はシートの支出先ブロック（A、B、…）ごとにまとめられています。ブロックと支出先の値（block_*・supplier_*）は、同じブロック・支出先の契約の行に同じ値が入ります。事業や支出先の支出額を合計するときは amount を合計してください
+    - legal_entity_number は国税庁の法人番号です。シートに書かれた値のままで、法人番号の無い支出先（個人、「その他」にまとめた支出先など）は NULL です。共同企業体などに 9999999999999 のような法人番号でない値が入ることがあります
+    - winning_bid_rate（落札率）と bidder_count（入札者数）はシートの値のままです。入力の誤りと思われる値（落札率が 100 を大きく超えるなど）も直していません
+    - 契約の行の無い支出先ブロックは含みません
+  en: |-
+    Payees and contracts of budget projects. Each row is one contract with one payee of one project. Amounts are in yen.
+
+    - Payees are grouped by the payee blocks (A, B, ...) in the sheet. Block and payee values (block_*, supplier_*) are repeated on the rows of contracts of the same block and payee. To total the spending of a project or payee, sum amount.
+    - legal_entity_number is the corporate number of the National Tax Agency, as written in the sheet. It is NULL for payees without a corporate number (individuals, payees grouped as "others", and so on). Values that are not corporate numbers, such as 9999999999999, can appear for joint ventures and similar payees.
+    - winning_bid_rate and bidder_count are as written in the sheet. Values that look like input errors (such as a winning bid rate far above 100) are not corrected.
+    - Payee blocks without contract rows are not included.
 primary_key: [review_year, line_number]
 sources: [download-csv]
 columns:

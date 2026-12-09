@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 予算事業
-description: |-
-  行政事業レビューのレビューシートの基本情報です。1 行が 1 事業年度の 1 予算事業で、全府省庁の事業を収録します。
+title:
+  ja: 予算事業
+  en: Budget projects
+description:
+  ja: |-
+    行政事業レビューのレビューシートの基本情報です。1 行が 1 事業年度の 1 予算事業で、全府省庁の事業を収録します。
 
-  - 所管の府省庁・局・課、事業の目的・現状と課題・概要、開始と終了の年度、実施方法を持ちます
-  - source_url で、RS システムでその事業のレビューシートを検索した画面を開けます
-  - 根拠法令は review.legal_bases、政策・施策は review.policies、関係する計画・通知等は review.related_plans、予算と執行は review.budgets、支出先と契約は review.expenditures にあります。review_year と project_id で結合できます
+    - 所管の府省庁・局・課、事業の目的・現状と課題・概要、開始と終了の年度、実施方法の列があります
+    - source_url で、RS システムでその事業のレビューシートを検索した画面を開けます
+    - 根拠法令は review.legal_bases、政策・施策は review.policies、関係する計画・通知等は review.related_plans、予算と執行は review.budgets、支出先と契約は review.expenditures にあります。review_year と project_id で結合できます
+  en: |-
+    Basic information of the review sheets of the Administrative Project Review. Each row is one budget project in one project year, covering the projects of all ministries and agencies.
+
+    - It has the ministry or agency, bureau, and division in charge, the purpose, current situation and issues, and outline of the project, the start and end fiscal years, and the implementation method.
+    - source_url opens the RS System search screen for the review sheet of the project.
+    - Legal bases are in review.legal_bases, policies and measures in review.policies, related plans and notices in review.related_plans, budgets and execution in review.budgets, and payees and contracts in review.expenditures. They join on review_year and project_id.
 primary_key: [review_year, project_id]
 sources: [download-csv]
 columns:
