@@ -4,7 +4,7 @@ description: |-
   予算事業の支出先と契約です。1 行が 1 事業の 1 支出先の 1 契約です。金額の単位は円です。
 
   - 支出先はシートの支出先ブロック（A、B、…）ごとにまとめられています。ブロックと支出先の値（block_*・supplier_*）は、同じブロック・支出先の契約の行に同じ値が入ります。事業や支出先の支出額を合計するときは amount を足してください
-  - corporate_number は国税庁の法人番号です。シートに書かれた値のままで、法人番号の無い支出先（個人、「その他」にまとめた支出先など）は NULL です。共同企業体などに 9999999999999 のような法人番号でない値が入ることがあります
+  - legal_entity_number は国税庁の法人番号です。シートに書かれた値のままで、法人番号の無い支出先（個人、「その他」にまとめた支出先など）は NULL です。共同企業体などに 9999999999999 のような法人番号でない値が入ることがあります
   - winning_bid_rate（落札率）と bidder_count（入札者数）はシートの値のままです。入力の誤りと思われる値（落札率が 100 を大きく超えるなど）も直していません
   - 契約の行の無い支出先ブロックは含みません
 primary_key: [review_year, line_number]
@@ -34,7 +34,7 @@ columns:
     title: ブロックの合計支出額
   - name: supplier_name
     title: 支出先名
-  - name: corporate_number
+  - name: legal_entity_number
     title: 法人番号
     description: 国税庁の法人番号（13 桁）
   - name: address
@@ -73,4 +73,4 @@ columns:
     description: 契約を「その他」にまとめた行なら true
   - name: source_sha256
     title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります

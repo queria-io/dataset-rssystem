@@ -15,9 +15,9 @@
 
 - `review_year`（事業年度）はレビューシートの年度です。今は 2024 年度から 2026 年度のシートがあります
 - `project_id`（予算事業 ID）は RS システムが予算事業ごとに付ける ID です。多くの事業は年度をまたいで同じ ID です
-- `review.projects.sheet_url` は RS システムでその事業のレビューシートを検索した画面の URL です。検索結果の「詳細」からレビューシートを開けます
+- `review.projects.source_url` は RS システムでその事業のレビューシートを検索した画面の URL です。検索結果の「詳細」からレビューシートを開けます
 - `review.legal_bases.law_id` は e-Gov 法令検索の法令 ID です。`e_gov.laws.laws` と結合できます
-- `review.expenditures.corporate_number` は国税庁の法人番号です。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、合計するときは `amount` を足します
+- `review.expenditures.legal_entity_number` は国税庁の法人番号です。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、合計するときは `amount` を足します
 
 ## 使い方
 
@@ -45,7 +45,7 @@ WHERE l.review_year = 2025 AND l.law_id = '332AC0000000177';  -- 水道法
 一般競争契約で入札者が 1 者だった契約の多い支出先:
 
 ```sql
-SELECT p.ministry, e.supplier_name, e.corporate_number, count(*) AS contracts, sum(e.amount) AS amount
+SELECT p.ministry, e.supplier_name, e.legal_entity_number, count(*) AS contracts, sum(e.amount) AS amount
 FROM rssystem.review.expenditures AS e
 JOIN rssystem.review.projects AS p USING (review_year, project_id)
 WHERE e.review_year = 2025 AND e.contract_method LIKE '一般競争契約%' AND e.bidder_count = 1

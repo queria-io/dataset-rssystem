@@ -15,7 +15,7 @@ select
     事業を行う上での役割 as block_role,
     cast(trim(ブロックの合計支出額) as bigint) as block_amount,
     支出先名 as supplier_name,
-    nullif(trim(法人番号), '') as corporate_number,
+    nullif(trim(法人番号), '') as legal_entity_number,
     所在地 as address,
     法人種別 as corporate_kind,
     cast(その他支出先 as boolean) as other_suppliers,
