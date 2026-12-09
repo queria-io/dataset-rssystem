@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 政策・施策
-description: 予算事業が属する政策評価の政策・施策です。1 行が 1 事業の 1 施策です。
+title:
+  ja: 政策・施策
+  en: Policies and measures
+description:
+  ja: |-
+    予算事業が属する政策評価の政策・施策です。1 行が 1 事業の 1 施策です。
+  en: |-
+    The policies and measures of policy evaluation to which a budget project belongs. Each row is one measure of one project.
 primary_key: [review_year, project_id, policy_number]
 sources: [download-csv]
 columns:
