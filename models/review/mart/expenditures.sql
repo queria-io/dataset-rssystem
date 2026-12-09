@@ -34,7 +34,7 @@ select
     b.block_role,
     b.block_amount,
     c.supplier_name,
-    c.corporate_number,
+    c.legal_entity_number,
     c.address,
     c.corporate_kind,
     c.other_suppliers,

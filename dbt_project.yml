@@ -6,6 +6,9 @@ profile: "rssystem"
 model-paths: ["models"]
 macro-paths: ["shared/macros"]
 
+vars:
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
