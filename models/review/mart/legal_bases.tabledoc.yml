@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 根拠法令
-description: |-
-  予算事業ごとの根拠法令です。1 行が 1 事業の 1 法令（条・項・号まで書かれていればその単位）です。
+title:
+  ja: 根拠法令
+  en: Legal bases
+description:
+  ja: |-
+    予算事業ごとの根拠法令です。1 行が 1 事業の 1 法令（条・項・号まで書かれていればその単位）です。
 
-  - law_id は e-Gov 法令検索の法令 ID で、e_gov.laws.laws の law_id と同じ値です。法令 ID の無い行（告示・要綱など）は NULL です
-  - 法令 ID の無い行の law_title には「道路法第12条、道路法第50条_等」「関連事業参照」のような自由記述が入ることがあります
-  - 条・項・号はシートに書かれた表記のままです（例 第五条）
+    - law_id は e-Gov 法令検索の法令 ID で、e_gov.laws.laws の law_id と同じ値です。法令 ID の無い行（告示・要綱など）は NULL です
+    - 法令 ID の無い行の law_title には「道路法第12条、道路法第50条_等」「関連事業参照」のような自由記述が入ることがあります
+    - 条・項・号はシートに書かれた表記のままです（例 第五条）
+  en: |-
+    Legal bases of each budget project. Each row is one law of one project (down to the article, paragraph, or item when written).
+
+    - law_id is the law ID of e-Gov Law Search and is the same as law_id in e_gov.laws.laws. It is NULL for rows without a law ID (public notices, guidelines, and so on).
+    - For rows without a law ID, law_title can contain free text such as "道路法第12条、道路法第50条_等" or "関連事業参照".
+    - Article, paragraph, and item are as written in the sheet (for example 第五条).
 primary_key: [review_year, project_id, legal_basis_number]
 sources: [download-csv]
 columns:
@@ -33,4 +42,4 @@ columns:
     title: 号・号の細分
   - name: source_sha256
     title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります

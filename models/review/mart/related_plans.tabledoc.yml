@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 関係する計画・通知等
-description: |-
-  予算事業に関係する計画・通知・閣議決定などの文書です。1 行が 1 事業の 1 文書です。
+title:
+  ja: 関係する計画・通知等
+  en: Related plans and notices
+description:
+  ja: |-
+    予算事業に関係する計画・通知・閣議決定などの文書です。1 行が 1 事業の 1 文書です。
 
-  - plan_url は府省庁のサイトの PDF や HTML を指します。シートを作った後に移動・削除されて開けない URL もあります
+    - plan_url は府省庁のサイトの PDF や HTML を指します。シートを作った後に移動・削除されて開けない URL もあります
+  en: |-
+    Documents related to a budget project, such as plans, notices, and Cabinet decisions. Each row is one document of one project.
+
+    - plan_url points to a PDF or HTML on the website of a ministry or agency. Some URLs cannot be opened because the page was moved or deleted after the sheet was created.
 primary_key: [review_year, project_id, plan_number]
 sources: [download-csv]
 columns:
@@ -22,4 +29,4 @@ columns:
     title: 計画・通知等の URL
   - name: source_sha256
     title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
