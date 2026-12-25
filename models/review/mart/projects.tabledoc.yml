@@ -19,69 +19,143 @@ primary_key: [review_year, project_id]
 sources: [download-csv]
 columns:
   - name: review_year
-    title: 事業年度
-    description: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+    title:
+      ja: 事業年度
+      en: Fiscal year
+    description:
+      ja: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+      en: Fiscal year of the review sheet. 2025 means the administrative project review sheet for FY Reiwa 7
   - name: project_id
-    title: 予算事業 ID
-    description: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+    title:
+      ja: 予算事業 ID
+      en: Budget project ID
+    description:
+      ja: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+      en: ID the RS system assigns to each budget project. Many projects keep the same ID across fiscal years
   - name: project_name
-    title: 事業名
+    title:
+      ja: 事業名
+      en: Project name
   - name: source_url
-    title: レビューシートの URL
-    description: RS システムのシート検索を事業年度と予算事業 ID で絞った画面の URL。検索結果の「詳細」からレビューシートを開けます
+    title:
+      ja: レビューシートの URL
+      en: Review sheet URL
+    description:
+      ja: RS システムのシート検索を事業年度と予算事業 ID で絞った画面の URL。検索結果の「詳細」からレビューシートを開けます
+      en: URL of the RS system sheet search screen filtered by business year and budget project ID. The review sheet can be opened from "詳細" (details) in the search results
   - name: policy_ministry
-    title: 政策所管府省庁
+    title:
+      ja: 政策所管府省庁
+      en: Ministry or agency in charge of the policy
   - name: ministry
-    title: 府省庁
-    description: シートを作った府省庁
+    title:
+      ja: 府省庁
+      en: Ministry or agency
+    description:
+      ja: シートを作った府省庁
+      en: Ministry or agency that created the sheet
   - name: bureau
-    title: 局・庁
+    title:
+      ja: 局・庁
+      en: Bureau or agency
   - name: department
-    title: 部
+    title:
+      ja: 部
+      en: Department
   - name: division
-    title: 課
+    title:
+      ja: 課
+      en: Section
   - name: office
-    title: 室
+    title:
+      ja: 室
+      en: Room
   - name: purpose
-    title: 事業の目的
+    title:
+      ja: 事業の目的
+      en: Project objective
   - name: issues
-    title: 現状・課題
+    title:
+      ja: 現状・課題
+      en: Current situation and issues
   - name: overview
-    title: 事業の概要
+    title:
+      ja: 事業の概要
+      en: Project overview
   - name: overview_url
-    title: 事業概要 URL
+    title:
+      ja: 事業概要 URL
+      en: Business overview URL
   - name: project_category
-    title: 事業区分
-    description: 前年度事業・新規開始事業・新規要求事業
+    title:
+      ja: 事業区分
+      en: Business category
+    description:
+      ja: 前年度事業・新規開始事業・新規要求事業
+      en: Previous fiscal year project / newly started project / new budget request project
     dimension: categorical
   - name: start_year
-    title: 事業開始年度
+    title:
+      ja: 事業開始年度
+      en: Business start fiscal year
   - name: is_start_year_unknown
-    title: 開始年度不明
+    title:
+      ja: 開始年度不明
+      en: Start year unknown
   - name: end_year
-    title: 事業終了（予定）年度
+    title:
+      ja: 事業終了（予定）年度
+      en: (Scheduled) project end fiscal year
   - name: has_no_end_year
-    title: 終了予定なし
+    title:
+      ja: 終了予定なし
+      en: No scheduled end
   - name: major_expense_items
-    title: 主要経費
-    description: 予算の主要経費の分類。複数あるときは並ぶ
+    title:
+      ja: 主要経費
+      en: Major expenses
+    description:
+      ja: 予算の主要経費の分類。複数あるときは並ぶ
+      en: Classification of major budget expenses. Listed together when there are several
   - name: has_direct_method
-    title: 実施方法（直接実施）
+    title:
+      ja: 実施方法（直接実施）
+      en: Implementation method (direct implementation)
   - name: has_subsidy_method
-    title: 実施方法（補助）
+    title:
+      ja: 実施方法（補助）
+      en: Implementation method (subsidy)
   - name: has_burden_method
-    title: 実施方法（負担）
+    title:
+      ja: 実施方法（負担）
+      en: Implementation method (cost share)
   - name: has_grant_method
-    title: 実施方法（交付）
+    title:
+      ja: 実施方法（交付）
+      en: Implementation method (grant)
   - name: has_contribution_method
-    title: 実施方法（分担金・拠出金）
+    title:
+      ja: 実施方法（分担金・拠出金）
+      en: Implementation method (contributions)
   - name: has_other_method
-    title: 実施方法（その他）
+    title:
+      ja: 実施方法（その他）
+      en: Implementation method (other)
   - name: former_project_number
-    title: 旧事業番号
-    description: RS システムより前の行政事業レビューの事業番号
+    title:
+      ja: 旧事業番号
+      en: Old project number
+    description:
+      ja: RS システムより前の行政事業レビューの事業番号
+      en: Project number of the administrative project review before the RS system
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files

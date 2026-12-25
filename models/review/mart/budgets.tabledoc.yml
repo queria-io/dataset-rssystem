@@ -19,34 +19,70 @@ primary_key: [review_year, project_id, budget_year]
 sources: [download-csv]
 columns:
   - name: review_year
-    title: 事業年度
-    description: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+    title:
+      ja: 事業年度
+      en: Fiscal year
+    description:
+      ja: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+      en: Fiscal year of the review sheet. 2025 means the administrative project review sheet for FY Reiwa 7
   - name: project_id
-    title: 予算事業 ID
-    description: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+    title:
+      ja: 予算事業 ID
+      en: Budget project ID
+    description:
+      ja: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+      en: ID the RS system assigns to each budget project. Many projects keep the same ID across fiscal years
   - name: budget_year
-    title: 予算年度
+    title:
+      ja: 予算年度
+      en: Budget fiscal year
   - name: initial_budget
-    title: 当初予算
+    title:
+      ja: 当初予算
+      en: Initial budget
   - name: supplementary_budget
-    title: 補正予算
+    title:
+      ja: 補正予算
+      en: Supplementary budget
   - name: carried_over_from_previous
-    title: 前年度からの繰越し
+    title:
+      ja: 前年度からの繰越し
+      en: Carried over from the previous fiscal year
   - name: reserve_funds
-    title: 予備費等
+    title:
+      ja: 予備費等
+      en: Contingency and similar funds
   - name: current_appropriation
-    title: 歳出予算現額
+    title:
+      ja: 歳出予算現額
+      en: Current expenditure budget
   - name: execution_amount
-    title: 執行額
+    title:
+      ja: 執行額
+      en: Executed amount
   - name: execution_rate
-    title: 執行率
-    description: 比率（1 が 100%）。シートの百分率を 100 で割った値です
+    title:
+      ja: 執行率
+      en: Execution rate
+    description:
+      ja: 比率（1 が 100%）。シートの百分率を 100 で割った値です
+      en: Ratio (1 is 100%). The percentage in the sheet divided by 100
   - name: next_year_request
-    title: 翌年度要求額
+    title:
+      ja: 翌年度要求額
+      en: Budget request for the next fiscal year
   - name: change_reason
-    title: 主な増減理由
+    title:
+      ja: 主な増減理由
+      en: Main reasons for increase or decrease
   - name: remarks
-    title: その他特記事項
+    title:
+      ja: その他特記事項
+      en: Other special notes
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files

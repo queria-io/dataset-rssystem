@@ -11,23 +11,49 @@ primary_key: [review_year, project_id, policy_number]
 sources: [download-csv]
 columns:
   - name: review_year
-    title: 事業年度
-    description: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+    title:
+      ja: 事業年度
+      en: Fiscal year
+    description:
+      ja: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+      en: Fiscal year of the review sheet. 2025 means the administrative project review sheet for FY Reiwa 7
   - name: project_id
-    title: 予算事業 ID
-    description: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+    title:
+      ja: 予算事業 ID
+      en: Budget project ID
+    description:
+      ja: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+      en: ID the RS system assigns to each budget project. Many projects keep the same ID across fiscal years
   - name: policy_number
-    title: 番号
-    description: 事業の中での政策・施策の番号
+    title:
+      ja: 番号
+      en: Number
+    description:
+      ja: 事業の中での政策・施策の番号
+      en: Number of the policy or measure within the project
   - name: policy_ministry
-    title: 政策所管府省庁
+    title:
+      ja: 政策所管府省庁
+      en: Ministry or agency in charge of the policy
   - name: policy
-    title: 政策
+    title:
+      ja: 政策
+      en: Policy
   - name: measure
-    title: 施策
+    title:
+      ja: 施策
+      en: Measure
   - name: policy_url
-    title: 政策・施策 URL
-    description: 政策評価の資料の URL
+    title:
+      ja: 政策・施策 URL
+      en: Policy and measure URL
+    description:
+      ja: 政策評価の資料の URL
+      en: URL of the policy evaluation material
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files
