@@ -23,3 +23,8 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+      # 年度ごとのファイルに分ける。年度を 1 つ選ぶ SQL が、ほかの年度の Parquet を読まない
+      mart:
+        +partitioned_by: review_year
+        source_files:
+          +partitioned_by: null
