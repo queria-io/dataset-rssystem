@@ -19,6 +19,20 @@ models:
     columns:
       - name: budget_year
         data_tests: [not_null]
+  - name: block_flows
+    columns:
+      - name: project_id
+        data_tests: [not_null]
+      - name: payee_block_number
+        data_tests: [not_null]
+      - name: from_ministry
+        data_tests: [not_null]
+  - name: indirect_costs
+    columns:
+      - name: project_id
+        data_tests: [not_null]
+      - name: amount
+        data_tests: [not_null]
   - name: expenditures
     columns:
       - name: project_id
