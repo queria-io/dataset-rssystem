@@ -19,27 +19,57 @@ primary_key: [review_year, project_id, legal_basis_number]
 sources: [download-csv]
 columns:
   - name: review_year
-    title: 事業年度
-    description: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+    title:
+      ja: 事業年度
+      en: Fiscal year
+    description:
+      ja: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+      en: Fiscal year of the review sheet. 2025 means the administrative project review sheet for FY Reiwa 7
   - name: project_id
-    title: 予算事業 ID
-    description: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+    title:
+      ja: 予算事業 ID
+      en: Budget project ID
+    description:
+      ja: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
+      en: ID the RS system assigns to each budget project. Many projects keep the same ID across fiscal years
   - name: legal_basis_number
-    title: 番号
-    description: 事業の中での根拠法令の番号
+    title:
+      ja: 番号
+      en: Number
+    description:
+      ja: 事業の中での根拠法令の番号
+      en: Number of the legal basis within the project
   - name: law_title
-    title: 法令名
+    title:
+      ja: 法令名
+      en: Law name
   - name: law_num
-    title: 法令番号
+    title:
+      ja: 法令番号
+      en: Law number
   - name: law_id
-    title: 法令 ID
-    description: e-Gov 法令検索の 15 桁の法令 ID。シートで「IDなし」の行は NULL
+    title:
+      ja: 法令 ID
+      en: Law ID
+    description:
+      ja: e-Gov 法令検索の 15 桁の法令 ID。シートで「IDなし」の行は NULL
+      en: 15-digit law ID of e-Gov Law Search. NULL for rows marked "IDなし" (no ID) in the sheet
   - name: article
-    title: 条
+    title:
+      ja: 条
+      en: Article
   - name: paragraph
-    title: 項
+    title:
+      ja: 項
+      en: Paragraph
   - name: item
-    title: 号・号の細分
+    title:
+      ja: 号・号の細分
+      en: Item (go) and its subdivision
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files

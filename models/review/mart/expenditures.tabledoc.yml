@@ -25,66 +25,146 @@ primary_key: [review_year, line_number]
 sources: [download-csv]
 columns:
   - name: review_year
-    title: 事業年度
-    description: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+    title:
+      ja: 事業年度
+      en: Fiscal year
+    description:
+      ja: レビューシートの年度。2025 なら令和 7 年度の行政事業レビューのシート
+      en: Fiscal year of the review sheet. 2025 means the administrative project review sheet for FY Reiwa 7
   - name: project_id
-    title: 予算事業 ID
-    description: RS システムが予算事業ごとに付ける ID。review.projects と review_year・project_id で結合できます
+    title:
+      ja: 予算事業 ID
+      en: Budget project ID
+    description:
+      ja: RS システムが予算事業ごとに付ける ID。review.projects と review_year・project_id で結合できます
+      en: ID the RS system assigns to each budget project. Can be joined with review.projects on review_year and project_id
   - name: line_number
-    title: 行番号
-    description: 事業年度ごとの CSV の中の行の順番。CSV が新しくなると変わります
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: 事業年度ごとの CSV の中の行の順番。CSV が新しくなると変わります
+      en: Order of rows within the CSV for each fiscal year. Changes when the CSV is updated
   - name: block_number
-    title: 支出先ブロック番号
-    description: シートの資金の流れの図のブロックの記号（A、B、…）
+    title:
+      ja: 支出先ブロック番号
+      en: Payee block number
+    description:
+      ja: シートの資金の流れの図のブロックの記号（A、B、…）
+      en: Symbol of the block in the money flow diagram of the sheet (A, B, ...)
   - name: block_name
-    title: 支出先ブロック名
+    title:
+      ja: 支出先ブロック名
+      en: Payee block name
   - name: block_supplier_count
-    title: 支出先の数
-    description: ブロックの支出先の数
+    title:
+      ja: 支出先の数
+      en: Number of payees
+    description:
+      ja: ブロックの支出先の数
+      en: Number of payees in the block
   - name: block_role
-    title: 事業を行う上での役割
-    description: ブロックの支出先が事業の中で行うこと
+    title:
+      ja: 事業を行う上での役割
+      en: Role in carrying out the project
+    description:
+      ja: ブロックの支出先が事業の中で行うこと
+      en: What the block's payees do within the project
   - name: block_amount
-    title: ブロックの合計支出額
+    title:
+      ja: ブロックの合計支出額
+      en: Total expenditure of the block
   - name: supplier_name
-    title: 支出先名
+    title:
+      ja: 支出先名
+      en: Payee name
   - name: legal_entity_number
-    title: 法人番号
-    description: 国税庁の法人番号（13 桁）
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 国税庁の法人番号（13 桁）
+      en: National Tax Agency corporate number (13 digits)
   - name: address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: corporate_kind
-    title: 法人種別
-    description: 国税庁の法人番号の法人種別のコード（101 国の機関、201 地方公共団体、301 株式会社、302 有限会社、305 合同会社、399 その他の設立登記法人、401 外国会社等、499 その他）
+    title:
+      ja: 法人種別
+      en: Corporation type
+    description:
+      ja: 国税庁の法人番号の法人種別のコード（101 国の機関、201 地方公共団体、301 株式会社、302 有限会社、305 合同会社、399 その他の設立登記法人、401 外国会社等、499 その他）
+      en: Code for the corporate type in the National Tax Agency corporate number system (101 national government organ, 201 local government, 301 stock company (kabushiki kaisha), 302 limited company (yugen kaisha), 305 limited liability company (godo kaisha), 399 other registered corporation, 401 foreign company, etc., 499 other)
   - name: other_suppliers
-    title: その他支出先
-    description: 支出先を「その他」にまとめた行なら true
+    title:
+      ja: その他支出先
+      en: Other payees
+    description:
+      ja: 支出先を「その他」にまとめた行なら true
+      en: true for rows that combine payees into "その他" (Other)
   - name: supplier_amount
-    title: 支出先の合計支出額
+    title:
+      ja: 支出先の合計支出額
+      en: Total amount spent on the payee
   - name: contract_summary
-    title: 契約概要
+    title:
+      ja: 契約概要
+      en: Contract summary
   - name: amount
-    title: 金額
-    description: 契約の支出額
+    title:
+      ja: 金額
+      en: Amount
+    description:
+      ja: 契約の支出額
+      en: Contract expenditure amount
   - name: contract_method
-    title: 契約方式等
-    description: 一般競争契約（最低価格）、随意契約（少額）、補助金等交付など
+    title:
+      ja: 契約方式等
+      en: Contract method, etc.
+    description:
+      ja: 一般競争契約（最低価格）、随意契約（少額）、補助金等交付など
+      en: General competitive contract (lowest price), negotiated contract (small amount), grant of subsidies, etc.
     dimension: categorical
   - name: contract_method_detail
-    title: 具体的な契約方式等
-    description: 契約方式等の具体的な内容（再委託、特命随意契約など）
+    title:
+      ja: 具体的な契約方式等
+      en: Specific contract method, etc.
+    description:
+      ja: 契約方式等の具体的な内容（再委託、特命随意契約など）
+      en: Specific details of the contracting method, etc. (subcontracting, specified negotiated contract, etc.)
   - name: bidder_count
-    title: 入札者数
-    description: 入札者数または応募者数
+    title:
+      ja: 入札者数
+      en: Number of bidders
+    description:
+      ja: 入札者数または応募者数
+      en: Number of bidders or applicants
   - name: winning_bid_rate
-    title: 落札率
-    description: パーセント。シートの値のまま
+    title:
+      ja: 落札率
+      en: Winning bid rate
+    description:
+      ja: パーセント。シートの値のまま
+      en: Percent. The value as on the sheet
   - name: single_bid_reason
-    title: 一者応札・一者応募又は競争性のない随意契約となった理由及び改善策
-    description: シートの項目名は「一者応札・一者応募又は競争性のない随意契約となった理由及び改善策（支出額10億円以上）」
+    title:
+      ja: 一者応札・一者応募又は競争性のない随意契約となった理由及び改善策
+      en: Reason for single bid, single application or non-competitive negotiated contract, and improvement measures
+    description:
+      ja: シートの項目名は「一者応札・一者応募又は競争性のない随意契約となった理由及び改善策（支出額10億円以上）」
+      en: The item name on the sheet is "一者応札・一者応募又は競争性のない随意契約となった理由及び改善策（支出額10億円以上）" (reasons for single bids, single applications, or non-competitive negotiated contracts, and improvement measures (expenditure of 1 billion yen or more))
   - name: other_contracts
-    title: その他の契約
-    description: 契約を「その他」にまとめた行なら true
+    title:
+      ja: その他の契約
+      en: Other contracts
+    description:
+      ja: 契約を「その他」にまとめた行なら true
+      en: true if the row groups contracts into "その他" (other)
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
+      en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files
