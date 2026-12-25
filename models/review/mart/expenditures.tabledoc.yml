@@ -9,18 +9,16 @@ description:
     - 支出先はシートの支出先ブロック（A、B、…）ごとにまとめられています。ブロックと支出先の値（block_*・supplier_*）は、同じブロック・支出先の契約の行に同じ値が入ります。支出先が受け取った額は amount の合計です
     - 事業や国全体の支出額を出すときは、府省庁から直接支出したブロックだけを合計してください。先へ支払われたお金（再委託など）も別のブロックの行にあるので、すべてを合計すると二重に数えます。直接かどうかは review.block_flows で分かります
     - 金額はシートの値のままです。事業の予算の何百倍にもなる値など、入力の誤りと思われるものも直していません。review.budgets の執行額（budget_year = review_year - 1）と比べると見つけられます
-    - legal_entity_number は国税庁の法人番号です。シートに書かれた値のままで、法人番号の無い支出先（個人、「その他」にまとめた支出先など）は NULL です。共同企業体などに 9999999999999 のような法人番号でない値が入ることがあります
-    - winning_bid_rate（落札率）と bidder_count（入札者数）はシートの値のままです。入力の誤りと思われる値（落札率が 100 を大きく超えるなど）も直していません
-    - 契約の行の無い支出先ブロックは含みません
+
+    そのほかの注意は、このテーブルのガイドにあります。
   en: |-
     Payees and contracts of budget projects. Each row is one contract with one payee of one project. Amounts are in yen.
 
-    - Payees are grouped by the payee blocks (A, B, ...) in the sheet. Block and payee values (block_*, supplier_*) are repeated on the rows of contracts of the same block and payee. The amount a payee received is the sum of amount.
-    - To total the spending of a project or of the government, sum only the blocks paid directly by the ministry. Money passed on to others, such as subcontracts, is recorded in the rows of another block, so summing all rows counts it twice. review.block_flows shows which blocks are direct.
-    - Amounts are as written in the sheet. Values that look like input errors, such as amounts hundreds of times the budget of the project, are not corrected. Comparing with the execution amount in review.budgets (budget_year = review_year - 1) reveals them.
-    - legal_entity_number is the corporate number of the National Tax Agency, as written in the sheet. It is NULL for payees without a corporate number (individuals, payees grouped as "others", and so on). Values that are not corporate numbers, such as 9999999999999, can appear for joint ventures and similar payees.
-    - winning_bid_rate and bidder_count are as written in the sheet. Values that look like input errors (such as a winning bid rate far above 100) are not corrected.
-    - Payee blocks without contract rows are not included.
+    - Payees are grouped by the payee blocks (A, B, ...) in the sheet. Block and payee values (block_*, supplier_*) are repeated on the rows of contracts of the same block and payee. The amount a payee received is the sum of amount
+    - To total the spending of a project or of the government, sum only the blocks paid directly by the ministry. Money passed on to others, such as subcontracts, is recorded in the rows of another block, so summing all rows counts it twice. review.block_flows shows which blocks are direct
+    - Amounts are as written in the sheet. Values that look like input errors, such as amounts hundreds of times the budget of the project, are not corrected. Comparing with the execution amount in review.budgets (budget_year = review_year - 1) reveals them
+
+    Other notes are in the guide for this table.
 primary_key: [review_year, line_number]
 sources: [download-csv]
 columns:
