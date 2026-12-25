@@ -6,11 +6,13 @@ description:
   ja: |-
     予算事業のうち、府省庁が自ら使った事務費や旅費などです。1 行が 1 事業の 1 項目です。金額の単位は円です。
 
+    - 金額は、review_year の前の年度に支払ったものです。2025 年度の支出は review_year = 2026 の行にあります
     - 多くの事業では、府省庁から直接支出したブロックの金額と、この表の金額の合計が、review.budgets の前年度の執行額と一致します
     - 執行額との差を調整するために、マイナスの金額が入ることがあります
   en: |-
     Administrative costs, travel expenses, and other costs that ministries spent themselves in each budget project. Each row is one item of one project. Amounts are in yen.
 
+    - Amounts are for the fiscal year before review_year. Spending in fiscal 2025 is in the rows with review_year = 2026.
     - For most projects, the amount of the blocks paid directly by the ministry plus the amounts in this table equals the execution amount of the previous fiscal year in review.budgets.
     - Negative amounts can appear as adjustments to match the execution amount.
 primary_key: [review_year, line_number]
