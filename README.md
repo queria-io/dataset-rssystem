@@ -12,12 +12,15 @@
 | `review.related_plans` | 1 行が 1 事業の 1 文書。関係する計画・通知等の名前と URL |
 | `review.budgets` | 1 行が 1 事業の 1 予算年度。当初予算・補正予算・歳出予算現額・執行額などの合計（円） |
 | `review.expenditures` | 1 行が 1 事業の 1 支出先の 1 契約。支出先ブロック、支出先名・法人番号・所在地、契約概要・金額（円）・契約方式・入札者数・落札率 |
+| `review.block_flows` | 1 行が 1 事業の 1 つの資金の流れ。どの支出先ブロックからどの支出先ブロックへ支払われたか、府省庁からの直接の支出か |
+| `review.indirect_costs` | 1 行が 1 事業の 1 項目。府省庁が自ら使った事務費・旅費などの金額（円） |
 
 - `review_year`（事業年度）はレビューシートの年度です。今は 2024 年度から 2026 年度のシートがあります
 - `project_id`（予算事業 ID）は RS システムが予算事業ごとに付ける ID です。多くの事業は年度をまたいで同じ ID です
 - `review.projects.source_url` は RS システムでその事業のレビューシートを検索した画面の URL です。検索結果の「詳細」からレビューシートを開けます
 - `review.legal_bases.law_id` は e-Gov 法令検索の法令 ID です。`e_gov.laws.laws` と結合できます
-- `review.expenditures.legal_entity_number` は国税庁の法人番号です。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、合計するときは `amount` を足します
+- `review.expenditures.legal_entity_number` は国税庁の法人番号です。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、支出先が受け取った額は `amount` の合計です
+- 先へ支払われたお金（再委託など）は、別のブロックの行にもあります。事業や国全体の支出額は、`review.block_flows` で府省庁から直接支出したブロックに絞って合計します
 
 ## 使い方
 
@@ -53,9 +56,34 @@ GROUP BY ALL
 ORDER BY amount DESC;
 ```
 
+府省庁から直接受け取った額の多い支出先:
+
+```sql
+WITH direct_blocks AS (
+  SELECT review_year, project_id, payee_block_number AS block_number
+  FROM rssystem.review.block_flows
+  GROUP BY ALL
+  HAVING bool_or(from_ministry) AND count(payer_block_number) = 0
+)
+SELECT e.legal_entity_number, any_value(e.supplier_name) AS supplier_name, sum(e.amount) AS amount
+FROM rssystem.review.expenditures AS e
+SEMI JOIN direct_blocks USING (review_year, project_id, block_number)
+WHERE e.review_year = 2026 AND e.legal_entity_number <> '9999999999999'  -- 法人番号でない値
+GROUP BY e.legal_entity_number
+ORDER BY amount DESC;
+```
+
+## 数字の検査
+
+ビルドのたびに、表をまたいで次のことを確かめます。
+
+- 府省庁からの直接の支出と間接経費の合計が、9 割以上の事業で前年度の執行額と 1% 以内で一致する
+- 流れの支払い元と支払い先のブロックが、支出先の CSV にある
+- 直接の支出が予算の 3 倍を超える事業と、受け取った額より多く先へ支払ったブロックを知らせる。シートの入力の誤りの可能性がありますが、値は直しません
+
 ## 出典と利用条件
 
-[CSV データのダウンロード](https://rssystem.go.jp/download-csv)のレビューシートの CSV（1-2 事業概要等、1-3 政策・施策、法令等、2-1 予算・執行_サマリ、5-1 支出先_支出情報）を取得して加工しています。
+[CSV データのダウンロード](https://rssystem.go.jp/download-csv)のレビューシートの CSV（1-2 事業概要等、1-3 政策・施策、法令等、2-1 予算・執行_サマリ、5-1 支出先_支出情報、5-2 支出先_支出ブロックのつながり）を取得して加工しています。
 
 - 行政事業レビュー見える化サイトのコンテンツは[公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)に準拠した条件で提供されています（[利用規約](https://rssystem.go.jp/terms)）
 - 使うときは「出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）を加工して作成」のように、出典と加工したことを明記してください
