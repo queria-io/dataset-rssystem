@@ -6,6 +6,7 @@ description:
   ja: |-
     予算事業のお金が、どの支出先ブロックからどの支出先ブロックへ流れたかの一覧です。1 行が 1 つの流れです。シートの「資金の流れ」の図の線に当たります。
 
+    - 支出の流れは、review_year の前の年度に支払ったものです。2025 年度の支出は review_year = 2026 の行にあります
     - from_ministry が true の行は、事業を担当する府省庁からの支出です。payer_block_number がある行は、そのブロックの支出先からさらに先への支出（再委託、補助金の交付など）です。両方に当てはまる行もあります
     - 金額はありません。支出先ブロックの金額は review.expenditures の amount を、review_year・project_id・ブロック番号（payee_block_number = block_number）で合計します
     - 国の支出の総額を出すときは、府省庁から直接支出したブロックだけを合計します。すべてのブロックを合計すると、先へ支払われたお金を二重に数えます。直接のブロックは、from_ministry が true の流れがあり、payer_block_number のある流れが無いブロックです
@@ -16,6 +17,7 @@ description:
   en: |-
     How the money of each budget project moved between payee blocks. Each row is one flow, which corresponds to one line in the "flow of funds" diagram of the review sheet.
 
+    - Flows are for the fiscal year before review_year. Spending in fiscal 2025 is in the rows with review_year = 2026.
     - Rows with from_ministry = true are payments from the ministry in charge of the project. Rows with payer_block_number are payments passed on by the payees of that block, such as subcontracts and subsidies. Some rows are both.
     - There are no amounts here. To get the amount of a payee block, sum amount in review.expenditures by review_year, project_id, and block number (payee_block_number = block_number).
     - To total national spending, sum only the blocks paid directly by the ministry. Summing all blocks counts money that was passed on twice. A direct block has a flow with from_ministry = true and no flow with payer_block_number.
