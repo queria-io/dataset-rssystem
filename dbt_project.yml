@@ -4,7 +4,7 @@ version: "1.0.0"
 profile: "rssystem"
 
 model-paths: ["models"]
-macro-paths: ["shared/macros"]
+macro-paths: ["macros", "shared/macros"]
 
 vars:
   public_names: true

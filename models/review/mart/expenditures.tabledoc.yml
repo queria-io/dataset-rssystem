@@ -81,9 +81,16 @@ columns:
       ja: 法人番号
       en: Corporate number
     description:
-      ja: 国税庁の法人番号（13 桁）
-      en: National Tax Agency corporate number (13 digits)
+      ja: 国税庁の法人番号（13 桁）。シートの値の検査用数字が合わないときと、法人番号の無い支出先は NULL
+      en: National Tax Agency corporate number (13 digits). NULL when the check digit of the number on the sheet is wrong or the payee has no corporate number
     entity: legal_entity
+  - name: reported_legal_entity_number
+    title:
+      ja: シートの法人番号
+      en: Corporate number on the sheet
+    description:
+      ja: レビューシートに書かれた法人番号の値のまま。9999999999999 は法人番号の無い支出先
+      en: The corporate number exactly as written on the review sheet. 9999999999999 marks a payee without a corporate number
   - name: address
     title:
       ja: 所在地
