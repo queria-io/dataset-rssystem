@@ -25,7 +25,7 @@
 - `project_id`（予算事業 ID）は RS システムが予算事業ごとに付ける ID です。多くの事業は年度をまたいで同じ ID です
 - `review.projects.source_url` は RS システムでその事業のレビューシートを検索した画面の URL です。検索結果の「詳細」からレビューシートを開けます
 - `review.legal_bases.law_id` は e-Gov 法令検索の法令 ID です。`e_gov.laws.laws` と結合できます
-- `review.expenditures.legal_entity_number` は国税庁の法人番号です。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、支出先が受け取った額は `amount` の合計です
+- `review.expenditures.legal_entity_number` は国税庁の法人番号です。検査用数字の合わない値と、法人番号の無い支出先を表す `9999999999999` は NULL にし、シートの値は `reported_legal_entity_number` に残しています。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、支出先が受け取った額は `amount` の合計です
 - 先へ支払われたお金（再委託など）は、別のブロックの行にもあります。事業や国全体の支出額は、`review.block_flows` で府省庁から直接支出したブロックに絞って合計します
 
 ## 使い方
@@ -74,7 +74,7 @@ WITH direct_blocks AS (
 SELECT e.legal_entity_number, any_value(e.supplier_name) AS supplier_name, sum(e.amount) AS amount
 FROM rssystem.review.expenditures AS e
 SEMI JOIN direct_blocks USING (review_year, project_id, block_number)
-WHERE e.review_year = 2026 AND e.legal_entity_number <> '9999999999999'  -- 法人番号でない値
+WHERE e.review_year = 2026 AND e.legal_entity_number IS NOT NULL
 GROUP BY e.legal_entity_number
 ORDER BY amount DESC;
 ```
@@ -85,6 +85,7 @@ ORDER BY amount DESC;
 
 - 府省庁からの直接の支出と間接経費の合計が、9 割以上の事業で前年度の執行額と 1% 以内で一致する
 - 流れの支払い元と支払い先のブロックが、支出先の CSV にある
+- 支出先の法人番号が、国税庁の法人番号の一覧（`houjin_bangou`）にある。無い番号が 40 種類を超えると公開しない
 - 直接の支出が予算の 3 倍を超える事業と、受け取った額より多く先へ支払ったブロックを知らせる。シートの入力の誤りの可能性がありますが、値は直しません
 
 ## 出典と利用条件

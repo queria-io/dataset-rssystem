@@ -35,6 +35,7 @@ select
     b.block_amount,
     c.supplier_name,
     c.legal_entity_number,
+    c.reported_legal_entity_number,
     c.address,
     c.corporate_kind,
     c.other_suppliers,
