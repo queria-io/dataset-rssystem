@@ -1,11 +1,10 @@
 name: Apply
 
+# 毎月の更新は GitHub Actions の外で scripts/build.sh を定期実行する。
+# rssystem.go.jp が GitHub Actions からの取得に ZIP でなく画面の HTML を返すことが多いため
 on:
   push:
     branches: [main]
-  schedule:
-    # レビューシートは年に数回更新される。毎月 2 日 05:00 JST に取る
-    - cron: "0 20 1 * *"
   workflow_dispatch:
 
 concurrency:
