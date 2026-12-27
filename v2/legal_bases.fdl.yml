@@ -1,0 +1,4 @@
+table: review.legal_bases
+relations:
+  # 根拠法令。法令 ID の無い行は law_id が NULL で、関係に入らない
+  - { subject: project_id, property: mainRegulatoryText, object: law_id }

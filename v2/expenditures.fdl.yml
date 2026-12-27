@@ -1,0 +1,4 @@
+table: review.expenditures
+relations:
+  # 支出先。支出先が多い事業では、元のレビューシートに一部の相手だけが書かれる
+  - { subject: project_id, property: recipient, object: legal_entity_number }
