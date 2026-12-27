@@ -24,6 +24,7 @@ columns:
     description:
       ja: RS システムが予算事業ごとに付ける ID。多くの事業は年度をまたいで同じ ID
       en: ID the RS system assigns to each budget project. Many projects keep the same ID across fiscal years
+    entity: jp.budget_project
   - name: policy_number
     title:
       ja: 番号

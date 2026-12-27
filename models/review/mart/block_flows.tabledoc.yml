@@ -36,6 +36,7 @@ columns:
     description:
       ja: RS システムが予算事業ごとに付ける ID。review.projects と review_year・project_id で結合できます
       en: ID the RS system assigns to each budget project. Can be joined with review.projects on review_year and project_id
+    entity: jp.budget_project
   - name: line_number
     title:
       ja: 行番号
