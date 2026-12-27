@@ -24,7 +24,7 @@
 - `review_year`（事業年度）はレビューシートの年度です。今は 2024 年度から 2026 年度のシートがあります
 - `project_id`（予算事業 ID）は RS システムが予算事業ごとに付ける ID です。多くの事業は年度をまたいで同じ ID です
 - `review.projects.source_url` は RS システムでその事業のレビューシートを検索した画面の URL です。検索結果の「詳細」からレビューシートを開けます
-- `review.legal_bases.law_id` は e-Gov 法令検索の法令 ID です。`e_gov.laws.laws` と結合できます
+- `review.legal_bases.law_id` は e-Gov 法令検索の法令 ID です。`e_gov.laws.laws` と結合できます。法令 ID の形でない値は NULL にし、シートの値は `reported_law_id` に残しています
 - `review.expenditures.legal_entity_number` は国税庁の法人番号です。検査用数字の合わない値と、法人番号の無い支出先を表す `9999999999999` は NULL にし、シートの値は `reported_legal_entity_number` に残しています。ブロックと支出先の合計支出額は契約の行ごとに繰り返し入るので、支出先が受け取った額は `amount` の合計です
 - 先へ支払われたお金（再委託など）は、別のブロックの行にもあります。事業や国全体の支出額は、`review.block_flows` で府省庁から直接支出したブロックに絞って合計します
 
