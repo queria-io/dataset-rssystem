@@ -14,22 +14,40 @@ description:
     Source: Created by processing the Administrative Project Review Visualization Site (https://rssystem.go.jp)
 image: cover.png
 topics:
-  - 行政事業レビュー
-  - レビューシート
-  - 予算事業
-  - 予算
-  - 執行額
-  - 根拠法令
-  - 支出先
-  - 資金の流れ
-  - 再委託
-  - 法人番号
-  - 入札
-  - 落札率
-  - 政策評価
-  - RSシステム
-  - 内閣官房
-  - 行政改革推進本部
+  ja:
+    - 行政事業レビュー
+    - レビューシート
+    - 予算事業
+    - 予算
+    - 執行額
+    - 根拠法令
+    - 支出先
+    - 資金の流れ
+    - 再委託
+    - 法人番号
+    - 入札
+    - 落札率
+    - 政策評価
+    - RSシステム
+    - 内閣官房
+    - 行政改革推進本部
+  en:
+    - administrative project review
+    - review sheets
+    - budget projects
+    - budget
+    - executed budget
+    - legal basis
+    - payees
+    - flow of public money
+    - subcontracting
+    - corporate number
+    - bidding
+    - bid-to-estimate ratio
+    - policy evaluation
+    - RS System
+    - Cabinet Secretariat
+    - Administrative Reform Promotion Headquarters
 language: ja
 licenses:
   - JP-PDL-1.0
