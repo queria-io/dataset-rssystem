@@ -1,4 +1,6 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+---
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: review.block_flows
 title:
   ja: 支出先ブロックのつながり
   en: Flows between payee blocks
@@ -79,3 +81,16 @@ columns:
     description:
       ja: この行を読んだファイルの SHA-256 です。source_files の sha256 に当たります
       en: SHA-256 of the file from which this row was read. Corresponds to sha256 in source_files
+---
+# 支出先ブロックのつながり
+
+予算事業のお金が、どの支出先ブロックからどの支出先ブロックへ流れたかの一覧です。1 行が 1 つの流れです。シートの「資金の流れ」の図の線に当たります。
+
+- 支出の流れは、review_year の前の年度に支払ったものです。2025 年度の支出は review_year = 2026 の行にあります
+- from_ministry が true の行は、事業を担当する府省庁からの支出です。payer_block_number がある行は、そのブロックの支出先からさらに先への支出（再委託、補助金の交付など）です。両方に当てはまる行もあります
+- 金額はありません。支出先ブロックの金額は review.expenditures の amount を、review_year・project_id・ブロック番号（payee_block_number = block_number）で合計します
+- 国の支出の総額を出すときは、府省庁から直接支出したブロックだけを合計します。すべてのブロックを合計すると、先へ支払われたお金を二重に数えます。直接のブロックは、from_ministry が true の流れがあり、payer_block_number のある流れが無いブロックです
+- ほかの府省庁への移替えも府省庁からの支出として載ります。移替えの先の府省庁から自治体などへの支出は、別の流れの行です
+- 同じブロックの組み合わせで、補足情報だけが違う行が複数あることがあります。金額と結合するときは、先にブロックごとに 1 行にまとめてください
+- 流れの記載が無い支出先ブロックが、事業年度ごとに 90〜160 ほどあります
+- 契約の行の無い支出先ブロックは、流れだけがここにあり、review.expenditures にはありません
